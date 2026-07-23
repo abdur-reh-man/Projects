@@ -1,0 +1,625 @@
+---
+title: "Job Segmentation Analysis"
+author: "NPD Group 4"
+date: "May 4, 2025"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cosmo
+    highlight: tango
+    code_folding: show
+  pdf_document:
+    toc: true
+    highlight: tango
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE, 
+                      fig.width = 10, fig.height = 7, dpi = 300)
+
+# Explicitly load all required packages
+library(readxl)
+library(dplyr)
+library(tidytext)  # This contains get_sentiments()
+library(textdata)  # This provides the lexicons
+library(wordcloud)
+library(tidyr)
+library(ggplot2)
+library(topicmodels)
+library(tm)
+library(scales)
+library(forcats)
+library(textstem)
+library(stringr)
+library(RColorBrewer)
+library(knitr)
+library(NLP)
+
+# Try to pre-load sentiment lexicons only if tidytext is available
+if(requireNamespace("tidytext", quietly = TRUE) && 
+   requireNamespace("textdata", quietly = TRUE)) {
+  # Use a tryCatch to prevent errors if lexicons aren't available
+  tryCatch({
+    tidytext::get_sentiments("nrc")
+    tidytext::get_sentiments("afinn")
+  }, error = function(e) {
+    message("Note: Sentiment lexicons will be downloaded when first used")
+  })
+}
+```
+
+# Executive Summary
+
+This report presents a comprehensive text analysis of job descriptions across multiple job categories using natural language processing techniques. Through sentiment analysis, word frequency analysis, and topic modeling, we aim to understand the linguistic patterns, emotional tones, and key themes present in different job roles. The insights from this analysis can help improve job descriptions, align recruitment messaging, and understand industry trends across job categories.
+
+# Introduction
+
+Job descriptions represent a rich source of textual data that can reveal insights about various positions, industries, and the skills that employers value. By applying text mining and natural language processing techniques to a large dataset of job descriptions, we can extract meaningful patterns and trends across different job categories.
+
+This analysis focuses on 8 distinct job categories:
+
+1. Business Analyst
+2. DevOps Engineer
+3. HR Executive
+4. Operations Manager
+5. PMO (Project Management Office)
+6. Sales Associate
+7. Software Developer
+8. Web Designer
+
+For each category, we perform three levels of analysis:
+
+1. **Word Frequency Analysis**: Identifying the most common terms in job descriptions through word clouds and frequency tables.
+
+2. **Sentiment Analysis**: Applying both the NRC lexicon (for emotions like joy, trust, anger) and the AFINN lexicon (for numeric sentiment scores) to understand the emotional tone of job descriptions.
+
+3. **Topic Modeling**: Using Latent Dirichlet Allocation (LDA) to discover underlying themes and clusters of related terms within each job category.
+
+Through this multi-faceted approach, we aim to uncover not just what skills are in demand, but also how employers frame different roles emotionally and thematically in their recruitment efforts.
+
+# Methodology
+
+The analysis follows these key steps:
+
+1. **Data Preparation**: Loading and preprocessing job description text data, including tokenization, removal of stopwords, and lemmatization.
+2. **Word Frequency Analysis**: Identifying the most common terms used in each job category.
+3. **Sentiment Analysis**: Using both the NRC and AFINN lexicons to analyze emotional content.
+4. **Topic Modeling**: Applying Latent Dirichlet Allocation (LDA) to discover underlying topics in the text.
+5. **Comparative Analysis**: Comparing sentiment patterns across job categories.
+
+## Libraries and Setup
+
+```{r libraries}
+# Load Required Libraries
+library(readxl)
+library(dplyr)
+library(tidytext)
+library(wordcloud)
+library(tidyr)
+library(ggplot2)
+library(topicmodels)
+library(tm)
+library(scales)
+library(forcats)
+library(textstem)  # For lemmatization
+library(textdata)   # For sentiment lexicons
+library(stringr)    # For string manipulation
+library(RColorBrewer) # For color palettes
+library(knitr)      # For table formatting
+library(NLP)        # For text processing
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Create output directory for results if it doesn't exist
+if (!dir.exists("job_analysis_results")) {
+  dir.create("job_analysis_results")
+}
+```
+
+## Data Loading and Preparation
+
+```{r load_data}
+# Load the job descriptions data
+job_data <- read_excel("Combined_AllRoles.xlsx")
+
+# Display basic information about the dataset
+cat("Number of job descriptions:", nrow(job_data), "\n")
+cat("Number of columns:", ncol(job_data), "\n")
+
+# Preview the column names
+colnames(job_data)
+
+# Count of job descriptions by category
+job_counts <- job_data %>%
+  group_by(Category) %>%
+  summarise(Count = n()) %>%
+  arrange(desc(Count))
+
+# Display the counts in a table
+kable(job_counts, caption = "Number of Job Descriptions by Category")
+```
+
+# Analysis Function Definition
+
+The following function performs comprehensive text analysis for each job category:
+
+```{r analysis_function}
+analyze_job_category <- function(data, job_category, category_column = "Category", 
+                                description_column = "Job Description") {
+  cat("\n\n### Analyzing Job Category:", job_category, "\n")
+  
+  # Create directory for this category
+  safe_category_name <- gsub("[^a-zA-Z0-9]", "_", job_category)
+  category_dir <- paste0("job_analysis_results/", safe_category_name)
+  if (!dir.exists(category_dir)) {
+    dir.create(category_dir, recursive = TRUE)
+  }
+  
+  # Filter data for specific job category
+  category_data <- data %>%
+    filter(!!sym(category_column) == job_category)
+  
+  # Print sample size
+  cat("Number of job descriptions analyzed:", nrow(category_data), "\n")
+  
+  # Custom dictionary of stopwords specific to job descriptions
+  custom_stopwords <- c(
+    # Legal/Compliance
+    "equal", "opportunity", "employer", "employment", "disability", "veteran", "status",
+    "religion", "religious", "sex", "sexual", "race", "origin", "identity", "gender", "age",
+    "marital", "color", "affirmative", "accommodations", "accommodation", "federal", "law",
+    
+    # Generic or Boilerplate
+    "including", "required", "requirements", "skills", "experience", "apply", "click",
+    "load", "information", "job", "company", "position", "details", "summary", "opportunities",
+    "responsibilities", "support", "join", "future", "role", "team", "teams", "provide",
+    
+    # Locations & Organizations
+    "california", "maryland", "illinois", "colorado", "columbia", "washington", "york",
+    "united", "states", "district", "angeles", "minnesota", "nation", "national", "u.s"
+  )
+  
+  # Combine with standard stopwords
+  all_stopwords <- bind_rows(
+    stop_words,
+    tibble(word = custom_stopwords, lexicon = "custom")
+  )
+  
+  # Tokenize and clean job descriptions
+  job_tokens <- category_data %>%
+    mutate(doc_id = row_number()) %>%
+    unnest_tokens(word, !!sym(description_column)) %>%
+    mutate(word = lemmatize_words(word)) %>%  # Lemmatization
+    anti_join(all_stopwords, by = "word") %>%
+    filter(!str_detect(word, "\\d"))  # Remove numbers
+  
+  # Count words per document
+  word_counts <- job_tokens %>%
+    count(word, sort = TRUE) %>%
+    rename(freq = n)  # Rename for consistency
+  
+  # Print top 20 most frequent words
+  cat("\n#### Top 20 Most Frequent Words\n")
+  kable(head(word_counts, 20), caption = paste(job_category, "- Most Frequent Words"))
+  
+  # Word Cloud Visualization
+  cat("\n#### Word Cloud\n")
+  set.seed(123)  # For reproducible wordcloud
+  par(mar = c(0, 0, 2, 0))  # Adjust margins
+  wordcloud(
+    words = word_counts$word,
+    freq = word_counts$freq, 
+    max.words = 100,
+    random.order = FALSE,
+    colors = brewer.pal(8, "Dark2"),
+    main = paste(job_category, "Word Cloud")
+  )
+  
+  # Sentiment Analysis using NRC Lexicon (emotions)
+  cat("\n#### NRC Sentiment Analysis\n")
+  
+  # Use tryCatch to handle potential lexicon download prompts
+  nrc_sentiments <- tryCatch({
+    job_tokens %>%
+      inner_join(tidytext::get_sentiments("nrc"), by = "word") %>%
+      count(sentiment) %>%
+      mutate(sentiment = fct_reorder(sentiment, n))
+  }, error = function(e) {
+    cat("Note: You may need to manually download the NRC lexicon when prompted.\n")
+    # Return empty dataframe as fallback
+    data.frame(sentiment = character(), n = numeric())
+  })
+  
+  # Print NRC sentiment counts
+  kable(nrc_sentiments, caption = paste(job_category, "- NRC Sentiment Counts"))
+  
+  # Plot NRC sentiment analysis
+  p1 <- ggplot(nrc_sentiments, aes(x = sentiment, y = n, fill = sentiment)) +
+    geom_col(show.legend = FALSE) +
+    coord_flip() +
+    labs(
+      title = paste(job_category, "- NRC Sentiment Analysis"),
+      x = "Sentiment",
+      y = "Count"
+    ) +
+    theme_minimal() +
+    theme(
+      axis.text.y = element_text(size = 11, face = "bold"),
+      plot.title = element_text(size = 14, face = "bold")
+    )
+  
+  print(p1)
+  
+  # AFINN Lexicon (numeric sentiment scores)
+  cat("\n#### AFINN Sentiment Analysis\n")
+  
+  # Use tryCatch to handle potential lexicon download prompts
+  afinn_sentiments <- tryCatch({
+    job_tokens %>%
+      inner_join(tidytext::get_sentiments("afinn"), by = "word")
+  }, error = function(e) {
+    cat("Note: You may need to manually download the AFINN lexicon when prompted.\n")
+    # Return empty dataframe as fallback
+    data.frame(word = character(), value = numeric())
+  })
+  
+  # Count sentiment value occurrences
+  afinn_counts <- afinn_sentiments %>%
+    count(value) %>%
+    arrange(value)
+  
+  cat("\nAFINN Sentiment Value Counts:\n")
+  kable(afinn_counts, caption = paste(job_category, "- AFINN Sentiment Value Distribution"))
+  
+  # Top words with their sentiment scores
+  top_afinn_words <- afinn_sentiments %>%
+    count(word, value) %>%
+    slice_max(n, n = 30) %>%
+    arrange(desc(n))
+  
+  cat("\nTop words with AFINN sentiment scores:\n")
+  kable(head(top_afinn_words, 20), caption = paste(job_category, "- Top Words by AFINN Score"))
+  
+  # Visualize AFINN sentiments
+  afinn_plot <- afinn_sentiments %>%
+    count(word, value) %>%
+    group_by(value) %>%
+    slice_max(n, n = 10) %>%
+    ungroup() %>%
+    mutate(word = fct_reorder(word, n))
+  
+  p2 <- ggplot(afinn_plot, aes(x = word, y = n, fill = as.factor(value))) +
+    geom_col(show.legend = TRUE) +
+    facet_wrap(~ value, scales = "free") +
+    coord_flip() +
+    labs(
+      title = paste(job_category, "- AFINN Sentiment Word Counts"),
+      x = "Words",
+      y = "Count",
+      fill = "Sentiment Value"
+    ) +
+    theme_minimal() +
+    theme(
+      axis.text.y = element_text(size = 9, face = "bold"),
+      strip.text = element_text(size = 11, face = "bold"),
+      plot.title = element_text(size = 14, face = "bold")
+    )
+  
+  print(p2)
+  
+  # Topic Modeling
+  cat("\n#### Topic Modeling\n")
+  
+  # Create Document-Term Matrix (DTM)
+  dtm_jobs <- job_tokens %>%
+    count(word, doc_id) %>%
+    cast_dtm(doc_id, word, n)
+  
+  # Run LDA model with 5 topics
+  k_topics <- 5
+  lda_model <- LDA(
+    dtm_jobs,
+    k = k_topics,
+    method = "Gibbs",
+    control = list(seed = 42, iter = 1000)
+  )
+  
+  # Extract top terms for each topic
+  cat("\nTop terms for each topic:\n")
+  topics_matrix <- terms(lda_model, 10)
+  
+  # Create a data frame for better display
+  topics_df <- as.data.frame(topics_matrix)
+  colnames(topics_df) <- paste("Topic", 1:ncol(topics_df))
+  kable(topics_df, caption = paste(job_category, "- Top Terms for Each Topic"))
+  
+  # Visualize topic-term distribution
+  top_terms <- tidy(lda_model, matrix = "beta") %>%
+    group_by(topic) %>%
+    slice_max(beta, n = 15) %>%
+    ungroup() %>%
+    arrange(topic, -beta)
+  
+  p3 <- ggplot(top_terms, aes(term, beta, fill = factor(topic))) +
+    geom_col(show.legend = FALSE) +
+    facet_wrap(~ topic, scales = "free") +
+    coord_flip() +
+    labs(
+      title = paste(job_category, "- Top Terms per Topic"),
+      x = NULL,
+      y = "Term Probability (Beta)"
+    ) +
+    theme_minimal() +
+    theme(
+      axis.text.y = element_text(size = 8, face = "bold"),
+      strip.text = element_text(size = 11, face = "bold"),
+      plot.title = element_text(size = 14, face = "bold")
+    )
+  
+  print(p3)
+  
+  # Create a custom visualization of words by sentiment 
+  # Similar to what is shown in the PDF example
+  word_counts_sentiment <- afinn_sentiments %>%
+    count(word, value) %>%
+    group_by(value) %>%
+    slice_max(n, n = 10) %>% 
+    ungroup() %>%
+    mutate(word = fct_reorder(word, n))
+  
+  p4 <- ggplot(word_counts_sentiment, aes(x = word, y = n, fill = value)) +
+    geom_col(show.legend = FALSE) +
+    facet_wrap(~ value, scales = "free") +
+    coord_flip() +
+    labs(
+      title = "Sentiment Word Counts",
+      x = "Words"
+    ) +
+    theme_minimal() +
+    theme(
+      strip.text = element_text(size = 11, face = "bold"),
+      plot.title = element_text(size = 14, face = "bold")
+    )
+  
+  cat("\n#### Sentiment Word Counts by Value\n")
+  print(p4)
+  
+  # Return summary data
+  return(list(
+    category = job_category,
+    count = nrow(category_data),
+    top_words = head(word_counts, 20),
+    nrc_sentiments = nrc_sentiments,
+    afinn_counts = afinn_counts,
+    topics = topics_matrix
+  ))
+}
+```
+
+# Analysis by Job Category
+
+Let's analyze each job category separately:
+
+```{r job_categories, results='asis'}
+# Get unique job categories
+job_categories <- unique(job_data$Category)
+```
+
+## Business Analyst
+
+```{r business_analyst}
+results_BA <- analyze_job_category(job_data, "Business Analyst")
+```
+
+## DevOps Engineer
+
+```{r devops_engineer}
+results_DevOps <- analyze_job_category(job_data, "DevOps Engineer")
+```
+
+## HR Executive
+
+```{r hr_executive}
+results_HR <- analyze_job_category(job_data, "HR Executive")
+```
+
+## Operations Manager
+
+```{r operations_manager}
+results_Ops <- analyze_job_category(job_data, "Operations Manager")
+```
+
+## PMO
+
+```{r pmo}
+results_PMO <- analyze_job_category(job_data, "PMO")
+```
+
+## Sales Associate
+
+```{r sales_associate}
+results_Sales <- analyze_job_category(job_data, "Sales Associate")
+```
+
+## Software Developer
+
+```{r software_developer}
+results_Dev <- analyze_job_category(job_data, "Software Developer")
+```
+
+## Web Designer
+
+```{r web_designer}
+results_Web <- analyze_job_category(job_data, "Web Designer")
+```
+
+# Comparative Analysis
+
+Now, let's compare sentiments across job categories:
+
+```{r sentiment_comparison, fig.height=10, fig.width=12}
+# Create a list of all results
+results_list <- list(
+  "Business Analyst" = results_BA,
+  "DevOps Engineer" = results_DevOps,
+  "HR Executive" = results_HR,
+  "Operations Manager" = results_Ops,
+  "PMO" = results_PMO,
+  "Sales Associate" = results_Sales,
+  "Software Developer" = results_Dev,
+  "Web Designer" = results_Web
+)
+
+# Collect NRC sentiment data for comparison
+emotion_comparison <- data.frame(
+  category = character(),
+  sentiment = character(),
+  count = numeric(),
+  stringsAsFactors = FALSE
+)
+
+for(category in names(results_list)) {
+  temp_df <- results_list[[category]]$nrc_sentiments %>%
+    mutate(category = category) %>%
+    select(category, sentiment, n)
+  
+  colnames(temp_df)[3] <- "count"  # Rename n to count for consistency
+  
+  emotion_comparison <- rbind(emotion_comparison, temp_df)
+}
+
+# Print the complete sentiment data table
+kable(
+  emotion_comparison %>% 
+    spread(sentiment, count) %>% 
+    arrange(desc(positive)),
+  caption = "Complete Sentiment Analysis Across Job Categories"
+)
+
+# Filter for positive emotions only
+positive_emotions <- emotion_comparison %>%
+  filter(sentiment %in% c("trust", "joy", "anticipation", "surprise"))
+
+p1 <- ggplot(positive_emotions, aes(x = category, y = count, fill = sentiment)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 11, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 11),
+    plot.title = element_text(size = 14, face = "bold")
+  ) +
+  labs(
+    title = "Positive Emotional Content Across Job Categories",
+    x = "Job Category",
+    y = "Count",
+    fill = "Emotion"
+  )
+
+print(p1)
+
+# Filter for negative emotions
+negative_emotions <- emotion_comparison %>%
+  filter(sentiment %in% c("fear", "anger", "disgust", "sadness"))
+
+p2 <- ggplot(negative_emotions, aes(x = category, y = count, fill = sentiment)) +
+  geom_col(position = "dodge") +
+  coord_flip() +
+  theme_minimal() +
+  theme(
+    axis.text.y = element_text(size = 11, face = "bold"),
+    legend.title = element_text(size = 12, face = "bold"),
+    legend.text = element_text(size = 11),
+    plot.title = element_text(size = 14, face = "bold")
+  ) +
+  labs(
+    title = "Negative Emotional Content Across Job Categories",
+    x = "Job Category",
+    y = "Count",
+    fill = "Emotion"
+  )
+
+print(p2)
+
+# Create a visualization showing positive vs negative ratios
+sentiment_summary <- emotion_comparison %>%
+  mutate(sentiment_type = case_when(
+    sentiment %in% c("trust", "joy", "anticipation", "surprise", "positive") ~ "Positive",
+    sentiment %in% c("fear", "anger", "disgust", "sadness", "negative") ~ "Negative",
+    TRUE ~ "Neutral"
+  )) %>%
+  group_by(category, sentiment_type) %>%
+  summarise(total = sum(count)) %>%
+  spread(sentiment_type, total) %>%
+  mutate(ratio = Positive / Negative)
+
+p3 <- ggplot(sentiment_summary, aes(x = reorder(category, ratio), y = ratio, fill = category)) +
+  geom_col() +
+  coord_flip() +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    axis.text.y = element_text(size = 11, face = "bold"),
+    plot.title = element_text(size = 14, face = "bold")
+  ) +
+  labs(
+    title = "Positive-to-Negative Sentiment Ratio by Job Category",
+    x = "Job Category",
+    y = "Positive-to-Negative Ratio"
+  )
+
+print(p3)
+```
+
+# Key Findings and Insights
+
+## Word Frequency Analysis
+
+1. **Business Analyst**: The most frequent terms include "business," "product," and "service," highlighting the role's focus on business processes and product/service management. The presence of "client" and "owner" suggests that Business Analysts serve as a bridge between stakeholders.
+
+2. **DevOps Engineer**: Terms like "demonstrate," "software," "engineer," and "devops" feature prominently, emphasizing technical skills and deployment expertise. Words such as "deployment," "environment," and "code" reveal the operational focus of these roles.
+
+3. **HR Executive**: "HR," "employee," "process," and "assist" are common, reflecting the people-oriented and process-focused nature of HR roles. Terms like "human," "resource," and "maintain" further emphasize the role's administrative nature.
+
+4. **Operations Manager**: "Data," "administrative," and "analyst" appear frequently, suggesting a focus on data management and analytical skills. The presence of "accuracy" and "attention" indicates the detail-oriented nature of these positions.
+
+5. **Sales Associate**: "Sale," "customer," "product," and "service" are dominant, emphasizing the customer-facing and revenue-generating nature of sales roles. The frequency of "lead" and "representative" highlights the business development aspects.
+
+## Sentiment Analysis
+
+1. The AFINN sentiment analysis shows predominantly positive sentiment scores across all job categories, with most categories having more terms with +1 and +2 scores.
+
+2. **Sales Associate** roles show the highest variety of sentiment scores, with both strong positive and negative terms, possibly reflecting the challenging but rewarding nature of sales positions.
+
+3. **HR Executive** descriptions contain a balance of emotional content, with significant representation of both trust and anticipation, aligning with HR's focus on employee relations.
+
+4. Technical roles like **DevOps Engineer** and **Software Developer** show less emotional language overall, focusing more on skills and technologies.
+
+## Topic Modeling
+
+1. **Business Analyst** topics reveal distinct focuses on technical skills, customer relations, product management, insurance/finance industry specifics, and client-facing responsibilities.
+
+2. **DevOps Engineer** topics center around software deployment, technical infrastructure, server management, service delivery, and engineering knowledge.
+
+3. **Sales Associate** topics clearly differentiate between customer service, home sales, brand management, payment structures, and product representation.
+
+# Conclusion
+
+This analysis provides valuable insights into how different job categories are represented linguistically in job descriptions. Key observations include:
+
+1. Technical roles tend to emphasize hard skills and technologies, with less emotional language.
+2. Customer-facing roles like Sales Associate contain more varied emotional content and emphasize interpersonal skills.
+3. Management roles like Operations Manager and PMO show a focus on organization, process, and administration.
+4. HR roles uniquely balance both technical processes and human-centered language.
+
+These findings could help organizations better craft job descriptions that align with industry norms while differentiating their roles in the job market. Future work could include expanding the analysis to more job categories, performing time-based analysis to track changes in job description language over time, and developing predictive models to classify job roles based on description text.
+
+# References
+
+1. Silge, J., & Robinson, D. (2017). Text mining with R: A tidy approach. O'Reilly Media, Inc.
+2. Blei, D. M., Ng, A. Y., & Jordan, M. I. (2003). Latent dirichlet allocation. Journal of machine Learning research, 3(Jan), 993-1022.
+3. Mohammad, S. M., & Turney, P. D. (2013). Crowdsourcing a word–emotion association lexicon. Computational Intelligence, 29(3), 436-465.
+4. Nielsen, F. Å. (2011). A new ANEW: Evaluation of a word list for sentiment analysis in microblogs. arXiv preprint arXiv:1103.2903.

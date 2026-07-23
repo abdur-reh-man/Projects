@@ -1,0 +1,696 @@
+Province,Year,Month,Avg_Rainfall_mm
+Balochistan,2014.0,January,5
+Balochistan,2014.0,February,4
+Balochistan,2014.0,March,10
+Balochistan,2014.0,April,3
+Balochistan,2014.0,May,4
+Balochistan,2014.0,June,1
+Balochistan,2014.0,July,4
+Balochistan,2014.0,August,3
+Balochistan,2014.0,September,1
+Balochistan,2014.0,October,0
+Balochistan,2014.0,November,0
+Balochistan,2014.0,December,1
+Balochistan,2015.0,January,3
+Balochistan,2015.0,February,9
+Balochistan,2015.0,March,9
+Balochistan,2015.0,April,3
+Balochistan,2015.0,May,2
+Balochistan,2015.0,June,2
+Balochistan,2015.0,July,14
+Balochistan,2015.0,August,3
+Balochistan,2015.0,September,1
+Balochistan,2015.0,October,1
+Balochistan,2015.0,November,0
+Balochistan,2015.0,December,2
+Balochistan,2016.0,January,3
+Balochistan,2016.0,February,2
+Balochistan,2016.0,March,18
+Balochistan,2016.0,April,3
+Balochistan,2016.0,May,3
+Balochistan,2016.0,June,4
+Balochistan,2016.0,July,8
+Balochistan,2016.0,August,9
+Balochistan,2016.0,September,1
+Balochistan,2016.0,October,0
+Balochistan,2016.0,November,0
+Balochistan,2016.0,December,2
+Balochistan,2017.0,January,18
+Balochistan,2017.0,February,6
+Balochistan,2017.0,March,6
+Balochistan,2017.0,April,2
+Balochistan,2017.0,May,5
+Balochistan,2017.0,June,4
+Balochistan,2017.0,July,11
+Balochistan,2017.0,August,4
+Balochistan,2017.0,September,1
+Balochistan,2017.0,October,0
+Balochistan,2017.0,November,2
+Balochistan,2017.0,December,3
+Balochistan,2018.0,January,2
+Balochistan,2018.0,February,6
+Balochistan,2018.0,March,5
+Balochistan,2018.0,April,3
+Balochistan,2018.0,May,2
+Balochistan,2018.0,June,2
+Balochistan,2018.0,July,6
+Balochistan,2018.0,August,3
+Balochistan,2018.0,September,1
+Balochistan,2018.0,October,0
+Balochistan,2018.0,November,0
+Balochistan,2018.0,December,1
+Balochistan,2019.0,January,9
+Balochistan,2019.0,February,12
+Balochistan,2019.0,March,23
+Balochistan,2019.0,April,9
+Balochistan,2019.0,May,4
+Balochistan,2019.0,June,2
+Balochistan,2019.0,July,10
+Balochistan,2019.0,August,8
+Balochistan,2019.0,September,2
+Balochistan,2019.0,October,1
+Balochistan,2019.0,November,3
+Balochistan,2019.0,December,3
+Balochistan,2020.0,January,10
+Balochistan,2020.0,February,4
+Balochistan,2020.0,March,17
+Balochistan,2020.0,April,4
+Balochistan,2020.0,May,3
+Balochistan,2020.0,June,1
+Balochistan,2020.0,July,8
+Balochistan,2020.0,August,15
+Balochistan,2020.0,September,1
+Balochistan,2020.0,October,0
+Balochistan,2020.0,November,1
+Balochistan,2020.0,December,3
+Balochistan,2021.0,January,2
+Balochistan,2021.0,February,2
+Balochistan,2021.0,March,7
+Balochistan,2021.0,April,3
+Balochistan,2021.0,May,4
+Balochistan,2021.0,June,4
+Balochistan,2021.0,July,12
+Balochistan,2021.0,August,2
+Balochistan,2021.0,September,3
+Balochistan,2021.0,October,1
+Balochistan,2021.0,November,0
+Balochistan,2021.0,December,2
+Balochistan,2022.0,January,13
+Balochistan,2022.0,February,2
+Balochistan,2022.0,March,6
+Balochistan,2022.0,April,2
+Balochistan,2022.0,May,1
+Balochistan,2022.0,June,3
+Balochistan,2022.0,July,40
+Balochistan,2022.0,August,20
+Balochistan,2022.0,September,1
+Balochistan,2022.0,October,0
+Balochistan,2022.0,November,1
+Balochistan,2022.0,December,2
+Balochistan,2023.0,January,4
+Balochistan,2023.0,February,2
+Balochistan,2023.0,March,13
+Balochistan,2023.0,April,4
+Balochistan,2023.0,May,4
+Balochistan,2023.0,June,6
+Balochistan,2023.0,July,16
+Balochistan,2023.0,August,1
+Balochistan,2023.0,September,1
+Balochistan,2023.0,October,1
+Balochistan,2023.0,November,1
+Balochistan,2023.0,December,2
+Balochistan,2024.0,January,4
+Balochistan,2024.0,February,10
+Balochistan,2024.0,March,11
+Balochistan,2024.0,April,9
+Balochistan,2024.0,May,1
+Balochistan,2024.0,June,2
+Balochistan,2024.0,July,13
+Balochistan,2024.0,August,20
+Balochistan,2024.0,September,1
+Balochistan,2024.0,October,0
+Balochistan,2024.0,November,1
+Balochistan,2024.0,December,2
+Balochistan,2025.0,January,4
+Balochistan,2025.0,February,9
+Balochistan,2025.0,March,3
+Balochistan,2025.0,April,1
+Balochistan,2025.0,May,2
+Balochistan,2025.0,June,2
+Balochistan,2025.0,July,12
+Islamabad,2014.0,January,24
+Islamabad,2014.0,February,20
+Islamabad,2014.0,March,43
+Islamabad,2014.0,April,36
+Islamabad,2014.0,May,26
+Islamabad,2014.0,June,11
+Islamabad,2014.0,July,106
+Islamabad,2014.0,August,124
+Islamabad,2014.0,September,89
+Islamabad,2014.0,October,26
+Islamabad,2014.0,November,4
+Islamabad,2014.0,December,3
+Islamabad,2015.0,January,17
+Islamabad,2015.0,February,39
+Islamabad,2015.0,March,53
+Islamabad,2015.0,April,51
+Islamabad,2015.0,May,19
+Islamabad,2015.0,June,13
+Islamabad,2015.0,July,111
+Islamabad,2015.0,August,98
+Islamabad,2015.0,September,34
+Islamabad,2015.0,October,45
+Islamabad,2015.0,November,7
+Islamabad,2015.0,December,14
+Islamabad,2016.0,January,23
+Islamabad,2016.0,February,12
+Islamabad,2016.0,March,36
+Islamabad,2016.0,April,20
+Islamabad,2016.0,May,25
+Islamabad,2016.0,June,41
+Islamabad,2016.0,July,113
+Islamabad,2016.0,August,53
+Islamabad,2016.0,September,29
+Islamabad,2016.0,October,11
+Islamabad,2016.0,November,5
+Islamabad,2016.0,December,3
+Islamabad,2017.0,January,42
+Islamabad,2017.0,February,25
+Islamabad,2017.0,March,16
+Islamabad,2017.0,April,41
+Islamabad,2017.0,May,67
+Islamabad,2017.0,June,35
+Islamabad,2017.0,July,87
+Islamabad,2017.0,August,77
+Islamabad,2017.0,September,27
+Islamabad,2017.0,October,4
+Islamabad,2017.0,November,9
+Islamabad,2017.0,December,13
+Islamabad,2018.0,January,8
+Islamabad,2018.0,February,18
+Islamabad,2018.0,March,16
+Islamabad,2018.0,April,37
+Islamabad,2018.0,May,36
+Islamabad,2018.0,June,18
+Islamabad,2018.0,July,110
+Islamabad,2018.0,August,89
+Islamabad,2018.0,September,28
+Islamabad,2018.0,October,22
+Islamabad,2018.0,November,8
+Islamabad,2018.0,December,9
+Islamabad,2019.0,January,43
+Islamabad,2019.0,February,35
+Islamabad,2019.0,March,24
+Islamabad,2019.0,April,31
+Islamabad,2019.0,May,15
+Islamabad,2019.0,June,17
+Islamabad,2019.0,July,93
+Islamabad,2019.0,August,78
+Islamabad,2019.0,September,52
+Islamabad,2019.0,October,16
+Islamabad,2019.0,November,16
+Islamabad,2019.0,December,7
+Islamabad,2020.0,January,33
+Islamabad,2020.0,February,17
+Islamabad,2020.0,March,64
+Islamabad,2020.0,April,45
+Islamabad,2020.0,May,39
+Islamabad,2020.0,June,29
+Islamabad,2020.0,July,49
+Islamabad,2020.0,August,141
+Islamabad,2020.0,September,45
+Islamabad,2020.0,October,2
+Islamabad,2020.0,November,12
+Islamabad,2020.0,December,14
+Islamabad,2021.0,January,10
+Islamabad,2021.0,February,7
+Islamabad,2021.0,March,52
+Islamabad,2021.0,April,29
+Islamabad,2021.0,May,18
+Islamabad,2021.0,June,28
+Islamabad,2021.0,July,141
+Islamabad,2021.0,August,55
+Islamabad,2021.0,September,102
+Islamabad,2021.0,October,28
+Islamabad,2021.0,November,1
+Islamabad,2021.0,December,10
+Islamabad,2022.0,January,58
+Islamabad,2022.0,February,15
+Islamabad,2022.0,March,21
+Islamabad,2022.0,April,9
+Islamabad,2022.0,May,10
+Islamabad,2022.0,June,18
+Islamabad,2022.0,July,153
+Islamabad,2022.0,August,54
+Islamabad,2022.0,September,41
+Islamabad,2022.0,October,12
+Islamabad,2022.0,November,19
+Islamabad,2022.0,December,3
+Islamabad,2023.0,January,18
+Islamabad,2023.0,February,11
+Islamabad,2023.0,March,21
+Islamabad,2023.0,April,10
+Islamabad,2023.0,May,28
+Islamabad,2023.0,June,51
+Islamabad,2023.0,July,126
+Islamabad,2023.0,August,65
+Islamabad,2023.0,September,46
+Islamabad,2023.0,October,19
+Islamabad,2023.0,November,18
+Islamabad,2023.0,December,2
+Islamabad,2024.0,January,8
+Islamabad,2024.0,February,21
+Islamabad,2024.0,March,37
+Islamabad,2024.0,April,40
+Islamabad,2024.0,May,7
+Islamabad,2024.0,June,18
+Islamabad,2024.0,July,98
+Islamabad,2024.0,August,105
+Islamabad,2024.0,September,33
+Islamabad,2024.0,October,12
+Islamabad,2024.0,November,4
+Islamabad,2024.0,December,2
+Islamabad,2025.0,January,6
+Islamabad,2025.0,February,28
+Islamabad,2025.0,March,18
+Islamabad,2025.0,April,16
+Islamabad,2025.0,May,28
+Islamabad,2025.0,June,43
+Islamabad,2025.0,July,164
+Khyber Pakhtunkhwa,2014.0,January,7
+Khyber Pakhtunkhwa,2014.0,February,16
+Khyber Pakhtunkhwa,2014.0,March,36
+Khyber Pakhtunkhwa,2014.0,April,23
+Khyber Pakhtunkhwa,2014.0,May,15
+Khyber Pakhtunkhwa,2014.0,June,6
+Khyber Pakhtunkhwa,2014.0,July,21
+Khyber Pakhtunkhwa,2014.0,August,27
+Khyber Pakhtunkhwa,2014.0,September,16
+Khyber Pakhtunkhwa,2014.0,October,9
+Khyber Pakhtunkhwa,2014.0,November,3
+Khyber Pakhtunkhwa,2014.0,December,2
+Khyber Pakhtunkhwa,2015.0,January,10
+Khyber Pakhtunkhwa,2015.0,February,28
+Khyber Pakhtunkhwa,2015.0,March,35
+Khyber Pakhtunkhwa,2015.0,April,25
+Khyber Pakhtunkhwa,2015.0,May,11
+Khyber Pakhtunkhwa,2015.0,June,8
+Khyber Pakhtunkhwa,2015.0,July,44
+Khyber Pakhtunkhwa,2015.0,August,46
+Khyber Pakhtunkhwa,2015.0,September,15
+Khyber Pakhtunkhwa,2015.0,October,16
+Khyber Pakhtunkhwa,2015.0,November,8
+Khyber Pakhtunkhwa,2015.0,December,6
+Khyber Pakhtunkhwa,2016.0,January,10
+Khyber Pakhtunkhwa,2016.0,February,6
+Khyber Pakhtunkhwa,2016.0,March,36
+Khyber Pakhtunkhwa,2016.0,April,23
+Khyber Pakhtunkhwa,2016.0,May,16
+Khyber Pakhtunkhwa,2016.0,June,20
+Khyber Pakhtunkhwa,2016.0,July,44
+Khyber Pakhtunkhwa,2016.0,August,29
+Khyber Pakhtunkhwa,2016.0,September,14
+Khyber Pakhtunkhwa,2016.0,October,3
+Khyber Pakhtunkhwa,2016.0,November,3
+Khyber Pakhtunkhwa,2016.0,December,4
+Khyber Pakhtunkhwa,2017.0,January,28
+Khyber Pakhtunkhwa,2017.0,February,29
+Khyber Pakhtunkhwa,2017.0,March,14
+Khyber Pakhtunkhwa,2017.0,April,16
+Khyber Pakhtunkhwa,2017.0,May,19
+Khyber Pakhtunkhwa,2017.0,June,13
+Khyber Pakhtunkhwa,2017.0,July,44
+Khyber Pakhtunkhwa,2017.0,August,36
+Khyber Pakhtunkhwa,2017.0,September,15
+Khyber Pakhtunkhwa,2017.0,October,2
+Khyber Pakhtunkhwa,2017.0,November,6
+Khyber Pakhtunkhwa,2017.0,December,11
+Khyber Pakhtunkhwa,2018.0,January,3
+Khyber Pakhtunkhwa,2018.0,February,21
+Khyber Pakhtunkhwa,2018.0,March,22
+Khyber Pakhtunkhwa,2018.0,April,29
+Khyber Pakhtunkhwa,2018.0,May,22
+Khyber Pakhtunkhwa,2018.0,June,14
+Khyber Pakhtunkhwa,2018.0,July,46
+Khyber Pakhtunkhwa,2018.0,August,24
+Khyber Pakhtunkhwa,2018.0,September,18
+Khyber Pakhtunkhwa,2018.0,October,13
+Khyber Pakhtunkhwa,2018.0,November,6
+Khyber Pakhtunkhwa,2018.0,December,5
+Khyber Pakhtunkhwa,2019.0,January,23
+Khyber Pakhtunkhwa,2019.0,February,27
+Khyber Pakhtunkhwa,2019.0,March,28
+Khyber Pakhtunkhwa,2019.0,April,29
+Khyber Pakhtunkhwa,2019.0,May,10
+Khyber Pakhtunkhwa,2019.0,June,12
+Khyber Pakhtunkhwa,2019.0,July,31
+Khyber Pakhtunkhwa,2019.0,August,41
+Khyber Pakhtunkhwa,2019.0,September,13
+Khyber Pakhtunkhwa,2019.0,October,8
+Khyber Pakhtunkhwa,2019.0,November,14
+Khyber Pakhtunkhwa,2019.0,December,3
+Khyber Pakhtunkhwa,2020.0,January,20
+Khyber Pakhtunkhwa,2020.0,February,15
+Khyber Pakhtunkhwa,2020.0,March,48
+Khyber Pakhtunkhwa,2020.0,April,42
+Khyber Pakhtunkhwa,2020.0,May,19
+Khyber Pakhtunkhwa,2020.0,June,12
+Khyber Pakhtunkhwa,2020.0,July,21
+Khyber Pakhtunkhwa,2020.0,August,31
+Khyber Pakhtunkhwa,2020.0,September,25
+Khyber Pakhtunkhwa,2020.0,October,2
+Khyber Pakhtunkhwa,2020.0,November,10
+Khyber Pakhtunkhwa,2020.0,December,6
+Khyber Pakhtunkhwa,2021.0,January,4
+Khyber Pakhtunkhwa,2021.0,February,5
+Khyber Pakhtunkhwa,2021.0,March,36
+Khyber Pakhtunkhwa,2021.0,April,22
+Khyber Pakhtunkhwa,2021.0,May,11
+Khyber Pakhtunkhwa,2021.0,June,11
+Khyber Pakhtunkhwa,2021.0,July,44
+Khyber Pakhtunkhwa,2021.0,August,24
+Khyber Pakhtunkhwa,2021.0,September,21
+Khyber Pakhtunkhwa,2021.0,October,7
+Khyber Pakhtunkhwa,2021.0,November,1
+Khyber Pakhtunkhwa,2021.0,December,6
+Khyber Pakhtunkhwa,2022.0,January,30
+Khyber Pakhtunkhwa,2022.0,February,10
+Khyber Pakhtunkhwa,2022.0,March,14
+Khyber Pakhtunkhwa,2022.0,April,8
+Khyber Pakhtunkhwa,2022.0,May,8
+Khyber Pakhtunkhwa,2022.0,June,13
+Khyber Pakhtunkhwa,2022.0,July,44
+Khyber Pakhtunkhwa,2022.0,August,45
+Khyber Pakhtunkhwa,2022.0,September,13
+Khyber Pakhtunkhwa,2022.0,October,4
+Khyber Pakhtunkhwa,2022.0,November,10
+Khyber Pakhtunkhwa,2022.0,December,2
+Khyber Pakhtunkhwa,2023.0,January,11
+Khyber Pakhtunkhwa,2023.0,February,11
+Khyber Pakhtunkhwa,2023.0,March,24
+Khyber Pakhtunkhwa,2023.0,April,10
+Khyber Pakhtunkhwa,2023.0,May,18
+Khyber Pakhtunkhwa,2023.0,June,21
+Khyber Pakhtunkhwa,2023.0,July,34
+Khyber Pakhtunkhwa,2023.0,August,19
+Khyber Pakhtunkhwa,2023.0,September,14
+Khyber Pakhtunkhwa,2023.0,October,7
+Khyber Pakhtunkhwa,2023.0,November,6
+Khyber Pakhtunkhwa,2023.0,December,2
+Khyber Pakhtunkhwa,2024.0,January,5
+Khyber Pakhtunkhwa,2024.0,February,18
+Khyber Pakhtunkhwa,2024.0,March,33
+Khyber Pakhtunkhwa,2024.0,April,44
+Khyber Pakhtunkhwa,2024.0,May,6
+Khyber Pakhtunkhwa,2024.0,June,11
+Khyber Pakhtunkhwa,2024.0,July,31
+Khyber Pakhtunkhwa,2024.0,August,41
+Khyber Pakhtunkhwa,2024.0,September,12
+Khyber Pakhtunkhwa,2024.0,October,6
+Khyber Pakhtunkhwa,2024.0,November,4
+Khyber Pakhtunkhwa,2024.0,December,2
+Khyber Pakhtunkhwa,2025.0,January,5
+Khyber Pakhtunkhwa,2025.0,February,20
+Khyber Pakhtunkhwa,2025.0,March,16
+Khyber Pakhtunkhwa,2025.0,April,13
+Khyber Pakhtunkhwa,2025.0,May,12
+Khyber Pakhtunkhwa,2025.0,June,13
+Khyber Pakhtunkhwa,2025.0,July,41
+Punjab,2014.0,January,6
+Punjab,2014.0,February,5
+Punjab,2014.0,March,14
+Punjab,2014.0,April,12
+Punjab,2014.0,May,7
+Punjab,2014.0,June,7
+Punjab,2014.0,July,26
+Punjab,2014.0,August,22
+Punjab,2014.0,September,31
+Punjab,2014.0,October,2
+Punjab,2014.0,November,1
+Punjab,2014.0,December,1
+Punjab,2015.0,January,4
+Punjab,2015.0,February,12
+Punjab,2015.0,March,22
+Punjab,2015.0,April,8
+Punjab,2015.0,May,4
+Punjab,2015.0,June,8
+Punjab,2015.0,July,44
+Punjab,2015.0,August,40
+Punjab,2015.0,September,15
+Punjab,2015.0,October,3
+Punjab,2015.0,November,1
+Punjab,2015.0,December,2
+Punjab,2016.0,January,5
+Punjab,2016.0,February,2
+Punjab,2016.0,March,19
+Punjab,2016.0,April,5
+Punjab,2016.0,May,7
+Punjab,2016.0,June,15
+Punjab,2016.0,July,42
+Punjab,2016.0,August,39
+Punjab,2016.0,September,8
+Punjab,2016.0,October,1
+Punjab,2016.0,November,1
+Punjab,2016.0,December,1
+Punjab,2017.0,January,12
+Punjab,2017.0,February,5
+Punjab,2017.0,March,5
+Punjab,2017.0,April,7
+Punjab,2017.0,May,11
+Punjab,2017.0,June,23
+Punjab,2017.0,July,38
+Punjab,2017.0,August,24
+Punjab,2017.0,September,12
+Punjab,2017.0,October,0
+Punjab,2017.0,November,1
+Punjab,2017.0,December,4
+Punjab,2018.0,January,3
+Punjab,2018.0,February,6
+Punjab,2018.0,March,6
+Punjab,2018.0,April,6
+Punjab,2018.0,May,5
+Punjab,2018.0,June,18
+Punjab,2018.0,July,42
+Punjab,2018.0,August,19
+Punjab,2018.0,September,11
+Punjab,2018.0,October,2
+Punjab,2018.0,November,1
+Punjab,2018.0,December,2
+Punjab,2019.0,January,11
+Punjab,2019.0,February,15
+Punjab,2019.0,March,11
+Punjab,2019.0,April,13
+Punjab,2019.0,May,7
+Punjab,2019.0,June,8
+Punjab,2019.0,July,38
+Punjab,2019.0,August,31
+Punjab,2019.0,September,17
+Punjab,2019.0,October,4
+Punjab,2019.0,November,3
+Punjab,2019.0,December,3
+Punjab,2020.0,January,12
+Punjab,2020.0,February,6
+Punjab,2020.0,March,27
+Punjab,2020.0,April,11
+Punjab,2020.0,May,8
+Punjab,2020.0,June,14
+Punjab,2020.0,July,31
+Punjab,2020.0,August,50
+Punjab,2020.0,September,18
+Punjab,2020.0,October,0
+Punjab,2020.0,November,2
+Punjab,2020.0,December,3
+Punjab,2021.0,January,4
+Punjab,2021.0,February,1
+Punjab,2021.0,March,13
+Punjab,2021.0,April,6
+Punjab,2021.0,May,6
+Punjab,2021.0,June,9
+Punjab,2021.0,July,49
+Punjab,2021.0,August,20
+Punjab,2021.0,September,33
+Punjab,2021.0,October,4
+Punjab,2021.0,November,0
+Punjab,2021.0,December,2
+Punjab,2022.0,January,19
+Punjab,2022.0,February,3
+Punjab,2022.0,March,6
+Punjab,2022.0,April,2
+Punjab,2022.0,May,2
+Punjab,2022.0,June,12
+Punjab,2022.0,July,67
+Punjab,2022.0,August,35
+Punjab,2022.0,September,13
+Punjab,2022.0,October,1
+Punjab,2022.0,November,2
+Punjab,2022.0,December,1
+Punjab,2023.0,January,4
+Punjab,2023.0,February,2
+Punjab,2023.0,March,14
+Punjab,2023.0,April,5
+Punjab,2023.0,May,13
+Punjab,2023.0,June,20
+Punjab,2023.0,July,51
+Punjab,2023.0,August,17
+Punjab,2023.0,September,19
+Punjab,2023.0,October,4
+Punjab,2023.0,November,2
+Punjab,2023.0,December,1
+Punjab,2024.0,January,2
+Punjab,2024.0,February,6
+Punjab,2024.0,March,12
+Punjab,2024.0,April,9
+Punjab,2024.0,May,3
+Punjab,2024.0,June,7
+Punjab,2024.0,July,44
+Punjab,2024.0,August,58
+Punjab,2024.0,September,15
+Punjab,2024.0,October,1
+Punjab,2024.0,November,0
+Punjab,2024.0,December,1
+Punjab,2025.0,January,2
+Punjab,2025.0,February,10
+Punjab,2025.0,March,3
+Punjab,2025.0,April,3
+Punjab,2025.0,May,5
+Punjab,2025.0,June,14
+Punjab,2025.0,July,55
+Sindh,2014.0,January,1
+Sindh,2014.0,February,1
+Sindh,2014.0,March,2
+Sindh,2014.0,April,1
+Sindh,2014.0,May,1
+Sindh,2014.0,June,0
+Sindh,2014.0,July,12
+Sindh,2014.0,August,8
+Sindh,2014.0,September,4
+Sindh,2014.0,October,0
+Sindh,2014.0,November,0
+Sindh,2014.0,December,0
+Sindh,2015.0,January,1
+Sindh,2015.0,February,2
+Sindh,2015.0,March,2
+Sindh,2015.0,April,0
+Sindh,2015.0,May,1
+Sindh,2015.0,June,2
+Sindh,2015.0,July,42
+Sindh,2015.0,August,1
+Sindh,2015.0,September,3
+Sindh,2015.0,October,0
+Sindh,2015.0,November,0
+Sindh,2015.0,December,0
+Sindh,2016.0,January,1
+Sindh,2016.0,February,1
+Sindh,2016.0,March,3
+Sindh,2016.0,April,1
+Sindh,2016.0,May,1
+Sindh,2016.0,June,11
+Sindh,2016.0,July,5
+Sindh,2016.0,August,32
+Sindh,2016.0,September,1
+Sindh,2016.0,October,1
+Sindh,2016.0,November,0
+Sindh,2016.0,December,0
+Sindh,2017.0,January,4
+Sindh,2017.0,February,1
+Sindh,2017.0,March,1
+Sindh,2017.0,April,0
+Sindh,2017.0,May,1
+Sindh,2017.0,June,8
+Sindh,2017.0,July,44
+Sindh,2017.0,August,17
+Sindh,2017.0,September,2
+Sindh,2017.0,October,0
+Sindh,2017.0,November,0
+Sindh,2017.0,December,2
+Sindh,2018.0,January,1
+Sindh,2018.0,February,1
+Sindh,2018.0,March,0
+Sindh,2018.0,April,1
+Sindh,2018.0,May,0
+Sindh,2018.0,June,3
+Sindh,2018.0,July,8
+Sindh,2018.0,August,4
+Sindh,2018.0,September,1
+Sindh,2018.0,October,0
+Sindh,2018.0,November,0
+Sindh,2018.0,December,0
+Sindh,2019.0,January,4
+Sindh,2019.0,February,4
+Sindh,2019.0,March,5
+Sindh,2019.0,April,1
+Sindh,2019.0,May,1
+Sindh,2019.0,June,1
+Sindh,2019.0,July,25
+Sindh,2019.0,August,38
+Sindh,2019.0,September,12
+Sindh,2019.0,October,2
+Sindh,2019.0,November,1
+Sindh,2019.0,December,1
+Sindh,2020.0,January,1
+Sindh,2020.0,February,1
+Sindh,2020.0,March,3
+Sindh,2020.0,April,2
+Sindh,2020.0,May,1
+Sindh,2020.0,June,1
+Sindh,2020.0,July,21
+Sindh,2020.0,August,56
+Sindh,2020.0,September,11
+Sindh,2020.0,October,1
+Sindh,2020.0,November,0
+Sindh,2020.0,December,0
+Sindh,2021.0,January,1
+Sindh,2021.0,February,1
+Sindh,2021.0,March,1
+Sindh,2021.0,April,1
+Sindh,2021.0,May,1
+Sindh,2021.0,June,5
+Sindh,2021.0,July,17
+Sindh,2021.0,August,2
+Sindh,2021.0,September,24
+Sindh,2021.0,October,1
+Sindh,2021.0,November,0
+Sindh,2021.0,December,1
+Sindh,2022.0,January,4
+Sindh,2022.0,February,1
+Sindh,2022.0,March,1
+Sindh,2022.0,April,0
+Sindh,2022.0,May,0
+Sindh,2022.0,June,2
+Sindh,2022.0,July,76
+Sindh,2022.0,August,55
+Sindh,2022.0,September,5
+Sindh,2022.0,October,0
+Sindh,2022.0,November,0
+Sindh,2022.0,December,0
+Sindh,2023.0,January,1
+Sindh,2023.0,February,1
+Sindh,2023.0,March,2
+Sindh,2023.0,April,2
+Sindh,2023.0,May,2
+Sindh,2023.0,June,7
+Sindh,2023.0,July,41
+Sindh,2023.0,August,1
+Sindh,2023.0,September,5
+Sindh,2023.0,October,0
+Sindh,2023.0,November,0
+Sindh,2023.0,December,0
+Sindh,2024.0,January,1
+Sindh,2024.0,February,3
+Sindh,2024.0,March,2
+Sindh,2024.0,April,1
+Sindh,2024.0,May,0
+Sindh,2024.0,June,4
+Sindh,2024.0,July,23
+Sindh,2024.0,August,48
+Sindh,2024.0,September,3
+Sindh,2024.0,October,1
+Sindh,2024.0,November,0
+Sindh,2024.0,December,0
+Sindh,2025.0,January,1
+Sindh,2025.0,February,1
+Sindh,2025.0,March,0
+Sindh,2025.0,April,0
+Sindh,2025.0,May,1
+Sindh,2025.0,June,10
+Sindh,2025.0,July,18
