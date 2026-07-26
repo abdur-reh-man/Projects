@@ -30,23 +30,25 @@ The projects demonstrate my ability to:
 
 ## Portfolio at a Glance
 
+Click any project title to open its GitHub folder directly.
+
 | # | Project | Area | Main Tools | Key Contribution |
 |---:|---|---|---|---|
-| 1 | [New York Airbnb Market Intelligence Dashboard](#1-new-york-airbnb-market-intelligence-dashboard) | Business Intelligence | Power BI, Power Query, DAX | Four-page market dashboard covering pricing, hosts, properties, reviews, and availability across three New York markets |
-| 2 | [Hospital Emergency Room Capacity & Constraints Dashboard](#2-hospital-emergency-room-capacity--constraints-dashboard) | Healthcare BI | Power BI, Power Query, DAX | Analysed 9,216 emergency-room records, patient flow, referrals, waiting-time performance, and capacity constraints |
-| 3 | [AI-Augmented Business Process Automation](#3-ai-augmented-business-process-automation-for-client-acquisition) | AI Automation | n8n, Apify, ClickUp, Claude, JavaScript | Reduced repetitive human effort per qualified opportunity by more than 90% in the documented workflow |
-| 4 | [Cross-Country COVID-19 Mortality Modelling](#4-cross-country-statistical-modelling-of-covid-19-mortality) | Statistics | R, OLS, VIF, residual diagnostics | Built and diagnosed a country-level mortality model using data for 166 countries |
-| 5 | [Food Price Dynamics under Environmental and Macroeconomic Shocks](#5-econometric-modelling-of-food-price-dynamics) | Econometrics | Python, pandas, statsmodels, Jupyter | Integrated food, weather, fuel, and exchange-rate data into a province–commodity analytical panel |
-| 6 | [Healthcare Workforce Optimisation](#6-healthcare-workforce-optimisation-using-integer-linear-programming) | Operations Research | Excel Solver, ILP, scenario analysis | Developed four nurse-allocation scenarios covering normal operations, emergencies, and absenteeism |
-| 7 | [Quantitative Portfolio Construction](#7-quantitative-portfolio-construction-and-risk-adjusted-performance-analysis) | Finance | Excel Solver, PSX data, risk ratios | Compared passive, unconstrained active, and research-driven portfolios against the KSE-30 |
-| 8 | [ResiFit Resume Optimisation Research](#8-resifit--nlp-based-resume-optimisation-and-job-recommendation-research) | NLP & Product Analytics | Python, R, LDA, NRC, AFINN, conjoint analysis | Analysed 164,050 job-description records across eight roles to support an ATS-oriented product concept |
+| 1 | [New York Airbnb Market Intelligence Dashboard](https://github.com/abdur-reh-man/Projects/tree/main/New-York-Airbnb-Dashboard) | Business Intelligence | Power BI, Power Query, DAX | Four-page market dashboard covering pricing, hosts, properties, reviews, and availability across three New York markets |
+| 2 | [Hospital Emergency Room Capacity & Constraints Dashboard](https://github.com/abdur-reh-man/Projects/tree/main/Hospital-Emergency-Room-Dashboard) | Healthcare BI | Power BI, Power Query, DAX | Analysed 9,216 emergency-room records, patient flow, referrals, waiting-time performance, and capacity constraints |
+| 3 | [AI-Augmented Business Process Automation for Client Acquisition](https://github.com/abdur-reh-man/Projects/tree/main/AI-Augmented%20Business%20Process%20Automation%20for%20Client%20Acquisition) | AI Automation | n8n, Apify, ClickUp, Claude, JavaScript | Reduced repetitive human effort per qualified opportunity by more than 90% in the documented workflow |
+| 4 | [Cross-Country Statistical Modeling of COVID-19 Mortality](https://github.com/abdur-reh-man/Projects/tree/main/Cross-Country%20Statistical%20Modeling%20of%20COVID-19%20Mortality) | Statistics | R, OLS, VIF, residual diagnostics | Built and diagnosed a country-level mortality model using data for 166 countries |
+| 5 | [Econometric Modeling of Food Price Dynamics under Environmental and Macroeconomic Shocks](https://github.com/abdur-reh-man/Projects/tree/main/Econometric%20Modeling%20of%20Food%20Price%20Dynamics%20under%20Environmental%20and%20Macroeconomic%20Shocks) | Econometrics | Python, pandas, statsmodels, Jupyter | Integrated food, weather, fuel, and exchange-rate data into a province–commodity analytical panel |
+| 6 | [Healthcare Workforce Optimization Using Integer Linear Programming](https://github.com/abdur-reh-man/Projects/tree/main/Healthcare%20Workforce%20Optimization%20using%20Integer%20Linear%20Programming) | Operations Research | Excel Solver, ILP, scenario analysis | Developed four nurse-allocation scenarios covering normal operations, emergencies, and absenteeism |
+| 7 | [Quantitative Portfolio Construction and Risk-Adjusted Performance Analysis](https://github.com/abdur-reh-man/Projects/tree/main/Quantitative%20Portfolio%20Construction%20and%20Risk-Adjusted%20Performance%20Analysis%20) | Finance | Excel Solver, PSX data, risk ratios | Compared passive, unconstrained active, and research-driven portfolios against the KSE-30 |
+| 8 | [ResiFit - NLP-Based Resume Optimisation and Job Recommendation Research](https://github.com/abdur-reh-man/Projects/tree/main/ResiFit%20NLP-Based%20Resume%20Optimization%20and%20Job%20Recommendation%20Platform%20) | NLP & Product Analytics | Python, R, LDA, NRC, AFINN, conjoint analysis | Analysed 164,050 job-description records across eight roles to support an ATS-oriented product concept |
 
 ---
 
 ## 1. New York Airbnb Market Intelligence Dashboard
 
 **Project type:** Power BI business-intelligence dashboard  
-**Folder:** `New-York-AirBnB-Dashboard-main/`
+**Folder:** `New-York-Airbnb-Dashboard/`
 
 This project combines Airbnb listing, neighbourhood, and review data for **New York City, Albany, and Rochester** into an interactive four-page Power BI report.
 
@@ -68,14 +70,14 @@ This project combines Airbnb listing, neighbourhood, and review data for **New Y
 
 `Power BI` `Power Query` `DAX` `Data Modelling` `Market Analysis` `Dashboard Storytelling`
 
-[Open the project folder](<New-York-AirBnB-Dashboard-main>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/New-York-Airbnb-Dashboard)
 
 ---
 
 ## 2. Hospital Emergency Room Capacity & Constraints Dashboard
 
 **Project type:** Power BI healthcare-operations dashboard  
-**Folder:** `Hospital Emergencies Constraint Dashboard/`
+**Folder:** `Hospital-Emergency-Room-Dashboard/`
 
 This project transforms **9,216 emergency-room records** into a multi-page operational dashboard for analysing patient demand, referrals, admissions, demographics, satisfaction, and waiting-time performance.
 
@@ -102,7 +104,7 @@ This project transforms **9,216 emergency-room records** into a multi-page opera
 
 > Before publishing the source CSV publicly, confirm that it is synthetic, publicly licensed, or fully de-identified.
 
-[Open the project folder](<Hospital Emergencies Constraint Dashboard>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/Hospital-Emergency-Room-Dashboard)
 
 ---
 
@@ -133,11 +135,11 @@ The project documents two connected workflows for automating repetitive steps in
 
 `n8n` `Apify` `ClickUp` `Claude API` `JavaScript` `REST APIs` `Process Automation`
 
-[Open the project folder](<AI-Augmented Business Process Automation for Client Acquisition>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/AI-Augmented%20Business%20Process%20Automation%20for%20Client%20Acquisition)
 
 ---
 
-## 4. Cross-Country Statistical Modelling of COVID-19 Mortality
+## 4. Cross-Country Statistical Modeling of COVID-19 Mortality
 
 **Project type:** Cross-sectional statistical research  
 **Folder:** `Cross-Country Statistical Modeling of COVID-19 Mortality/`
@@ -161,11 +163,11 @@ The lower-multicollinearity specification reported an **adjusted R² of 31.51%**
 
 `R` `OLS Regression` `VIF` `Interaction Effects` `Residual Diagnostics` `Public-Health Analytics`
 
-[Open the project folder](<Cross-Country Statistical Modeling of COVID-19 Mortality>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/Cross-Country%20Statistical%20Modeling%20of%20COVID-19%20Mortality)
 
 ---
 
-## 5. Econometric Modelling of Food Price Dynamics
+## 5. Econometric Modeling of Food Price Dynamics under Environmental and Macroeconomic Shocks
 
 **Project type:** Econometric and data-engineering study  
 **Folder:** `Econometric Modeling of Food Price Dynamics under Environmental and Macroeconomic Shocks/`
@@ -185,11 +187,11 @@ This project studies food-price behaviour under environmental and macroeconomic 
 
 `Python` `pandas` `statsmodels` `Jupyter` `Panel Data` `Econometrics` `Data Integration`
 
-[Open the project folder](<Econometric Modeling of Food Price Dynamics under Environmental and Macroeconomic Shocks>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/Econometric%20Modeling%20of%20Food%20Price%20Dynamics%20under%20Environmental%20and%20Macroeconomic%20Shocks)
 
 ---
 
-## 6. Healthcare Workforce Optimisation Using Integer Linear Programming
+## 6. Healthcare Workforce Optimization Using Integer Linear Programming
 
 **Project type:** Operations-research and workforce-planning model  
 **Folder:** `Healthcare Workforce Optimization using Integer Linear Programming/`
@@ -211,7 +213,7 @@ The model balances coverage requirements, staffing constraints, feasibility, and
 
 `Excel Solver` `Integer Linear Programming` `Sensitivity Analysis` `Scenario Planning` `Healthcare Operations`
 
-[Open the project folder](<Healthcare Workforce Optimization using Integer Linear Programming>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/Healthcare%20Workforce%20Optimization%20using%20Integer%20Linear%20Programming)
 
 ---
 
@@ -246,11 +248,11 @@ The unconstrained active portfolio reported a **Sharpe ratio of -1.39** and a **
 
 `Excel Solver` `Portfolio Optimisation` `PSX Data` `Risk Analysis` `Benchmarking` `Financial Modelling`
 
-[Open the project folder](<Quantitative Portfolio Construction and Risk-Adjusted Performance Analysis>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/Quantitative%20Portfolio%20Construction%20and%20Risk-Adjusted%20Performance%20Analysis%20)
 
 ---
 
-## 8. ResiFit — NLP-Based Resume Optimisation and Job Recommendation Research
+## 8. ResiFit - NLP-Based Resume Optimisation and Job Recommendation Research
 
 **Project type:** NLP, product, and pricing research  
 **Folder:** `ResiFit NLP-Based Resume Optimization and Job Recommendation Platform/`
@@ -281,7 +283,7 @@ The conjoint model reported **R² = 0.521**. Career advancement and leadership q
 
 `Python` `R` `NLP` `LDA` `NRC` `AFINN` `Conjoint Analysis` `Pricing Analytics`
 
-[Open the project folder](<ResiFit NLP-Based Resume Optimization and Job Recommendation Platform>)
+[Open the project folder](https://github.com/abdur-reh-man/Projects/tree/main/ResiFit%20NLP-Based%20Resume%20Optimization%20and%20Job%20Recommendation%20Platform%20)
 
 ---
 
