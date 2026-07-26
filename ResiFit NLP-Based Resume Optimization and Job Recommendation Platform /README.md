@@ -1,128 +1,213 @@
-# Quantitative Portfolio Construction and Risk-Adjusted Performance Analysis
+# ResiFit - NLP-Based Resume Optimisation and Job Recommendation Research
 
-A comparative portfolio-management project covering passive index replication, unconstrained active allocation, and a research-driven academic portfolio in the Pakistan Stock Exchange. The work combines Excel Solver, technical and fundamental analysis, benchmark tracking, and risk-adjusted performance evaluation.
+ResiFit is an end-to-end data and NLP research pipeline for understanding role-specific job language, comparing resumes with job-market expectations, identifying employer sentiment and topics, evaluating job attributes, and testing pricing for a proposed resume-optimisation product.
 
-## Project scope
+> This repository contains the analytical and product-research pipeline. It does not yet contain a deployable web application or production recommendation API.
 
-Three PKR-denominated portfolios were constructed and observed over a short investment horizon beginning on **19 November 2025**. Each portfolio started with a total fund size of **PKR 10 million**, with approximately PKR 0.5 million reserved for transaction costs and PKR 9.5 million invested.
+## Product concept
 
-The **KSE-30 Index** was used as the primary benchmark, and KIBOR documentation was included to support the risk-free-rate assumption.
+The proposed platform helps job seekers improve resume relevance by learning from large-scale job descriptions and role-specific resume data. The research supports features such as:
 
-## Portfolio 1 - Passive KSE-30 tracker
+- ATS-oriented keyword recommendations
+- role-specific resume comparison
+- job-description language insights
+- sentiment and topic-based role profiling
+- job recommendation and fit scoring
+- product-feature prioritisation
+- subscription-pricing analysis
 
-### Objective
+## End-to-end pipeline
 
-Replicate the KSE-30 using free-float market-capitalisation weights while minimising active-management bias and transaction costs.
+### 1. Data acquisition
 
-### Approach
+- CareerBliss job-review and description scraping
+- Kaggle resume dataset ingestion
+- exploratory scraping notebooks for other platforms
 
-- allocate across the 30 KSE-30 constituents
-- use free-float market-cap weights
-- prioritise liquid securities
-- compare daily portfolio returns with the benchmark
-- monitor raw alpha and Jensen's alpha
+### 2. Role filtering and data integration
 
-### Result
+Python scripts clean role labels, filter datasets, and perform inner joins between job descriptions, ratings, and resume records.
 
-The passive portfolio closely followed the benchmark. Alpha remained near zero, which is consistent with the objective of index tracking. The report recorded a small positive Jensen's alpha of approximately **0.0794%** and raw alpha close to zero over the observation period.
+The final analysis covers eight role categories:
 
-## Portfolio 2 - Wild active portfolio
+1. Business Analyst
+2. DevOps Engineer
+3. HR Executive
+4. Operations Manager
+5. PMO
+6. Sales Associate
+7. Software Developer
+8. Web Designer
 
-### Objective
+### 3. NLP preprocessing
 
-Pursue short-term alpha through discretionary security selection supported by fundamental, technical, narrative, and market information. Excel Solver was used to maximise the expected Sharpe ratio without additional allocation constraints.
+- tokenisation
+- lower-casing and text cleaning
+- standard and custom stopword removal
+- lemmatisation
+- role-specific corpus construction
 
-### Selected securities
+### 4. Job-language analysis
 
-ENGROH, MEBL, OGDC, PSO, KML, UBL, HUBC, and FFL.
+- word-frequency tables
+- word clouds
+- NRC emotion analysis
+- AFINN sentiment scoring
+- Latent Dirichlet Allocation topic modelling
+- cross-role comparative analysis
 
-### Result
+### 5. Conjoint analysis
 
-The portfolio experienced a substantial drawdown and did not convert its aggressive market exposure into adequate return:
+A linear conjoint-style model estimates how job attributes relate to overall ratings. Attributes include leadership quality, team collaboration, work environment, organisational support, compensation, career advancement, company culture, and autonomy.
 
-| Metric | Reported result |
+### 6. Pricing analysis
+
+Survey responses at five monthly price points are transformed into purchase likelihoods and fitted with a nonlinear logistic demand curve. Expected annual revenue is estimated under an assumed base of 250 customers.
+
+## Dataset scale
+
+The combined analysis contains **164,050 job-description records** across 17 fields.
+
+| Role | Records |
 |---|---:|
-| Beta | approximately **1.55** |
-| Sharpe ratio | **-1.39** |
-| Sortino ratio | **-1.03** |
-| Maximum drawdown | **21.2%** |
-| Average drawdown | **8.3%** |
+| Software Developer | 47,880 |
+| Sales Associate | 42,880 |
+| HR Executive | 30,360 |
+| PMO | 13,500 |
+| DevOps Engineer | 11,550 |
+| Operations Manager | 8,240 |
+| Web Designer | 6,952 |
+| Business Analyst | 2,688 |
 
-The analysis concludes that the portfolio had high volatility, weak downside resilience, and inconsistent alpha.
+## NLP findings
 
-## Portfolio 3 - Academic portfolio
+- Technical roles emphasise hard skills, tools, deployment, infrastructure, and engineering language, with less emotional wording.
+- Sales roles contain the broadest emotional range and strongly emphasise customers, products, service, and revenue generation.
+- HR descriptions combine process terminology with trust, anticipation, and human-centred language.
+- Operations and PMO descriptions emphasise process, organisation, administration, accuracy, and coordination.
+- Business Analyst language frequently connects business processes, products, clients, and stakeholder-facing responsibilities.
+- LDA was configured to identify up to five role-specific topics from each document-term matrix.
 
-### Objective
+## Conjoint-analysis findings
 
-Build a disciplined active portfolio using a top-down macro and sector view followed by bottom-up fundamental and technical analysis of liquid Pakistani equities.
+The main model reported:
 
-### Approach
+- **R² = 0.521**
+- **Adjusted R² = 0.5209**
+- more than 112,000 complete observations after missing-value removal
 
-- macroeconomic and sector screening
-- liquidity and investability filters
-- fundamental analysis of profitability, leverage, valuation, cash flow, and dividends
-- technical analysis using moving averages, RSI, support, and resistance
-- risk-aware allocations across sectors
-- performance assessment against KSE-30 and the risk-free rate
+Estimated relative attribute importance:
 
-### Result
+| Attribute | Relative importance |
+|---|---:|
+| Career Advancement | **53.5%** |
+| Leadership Quality | **28.4%** |
+| Compensation & Perks | **6.36%** |
+| Organisational Support | **5.63%** |
+| Company Culture Fit | **3.53%** |
+| Team Collaboration | **2.59%** |
 
-The academic portfolio recovered from an initial decline, rose above **PKR 10.5 million**, and ended above its starting value. The report describes positive ending alpha, moderate volatility, relatively shallow drawdowns, and strong downside-risk ratios. It outperformed the wild portfolio on both absolute and risk-adjusted terms during the observation window.
+The model suggests that career growth and leadership quality dominate the observed variation in overall ratings within the constructed dataset.
 
-## Performance measures used
+## Pricing findings
 
-- arithmetic and geometric returns
-- standard deviation and semivariance
-- beta
-- raw alpha and Jensen's alpha
-- Sharpe and Sortino ratios
-- Treynor ratio
-- maximum and average drawdown
-- Calmar, Sterling, and Martin ratios
-- Ulcer Index
+Average transformed purchase likelihood declined sharply with price:
 
-## Repository contents
+| Monthly price | Estimated likelihood |
+|---|---:|
+| US$2.99 | 83.64% |
+| US$3.99 | 53.51% |
+| US$5.99 | 29.87% |
+| US$6.99 | 12.73% |
+| US$8.99 | 4.42% |
 
-| File | Description |
+Within the tested range and model assumptions, the lower price point of **US$2.99** generated the highest estimated revenue. This result depends on the likelihood transformation, customer-count assumption, and limited price grid, so it should be validated using real conversion data.
+
+## Repository structure
+
+```text
+.
+├── analysis.html
+├── (1) Project scraping NPD/
+├── (2) Merging, Inner join, Merge by roles/
+├── (3) CustomStopWordsDictionary/
+├── (4) WordClouds,NRC_AFINN SentimentAnalysis,TopicModelling,ComparitiveAnalysis/
+├── (5) Conjoint analysis/
+└── (6) Pricing/
+```
+
+## Key files
+
+| File or folder | Description |
 |---|---|
-| [`Portfolio Project Report.pdf`](<Portfolio Project Report.pdf>) | Full analysis of all three portfolios, holdings, rationale, charts, and conclusions |
-| [`Passive Portfolio Allocation working.xls`](<Passive Portfolio Allocation working.xls>) | Passive KSE-30 allocation workbook |
-| [`Wild Portfolio Allocation Working.xlsx`](<Wild Portfolio Allocation Working.xlsx>) | Active wild-portfolio allocation and Solver work |
-| [`Academic Portfolio Allocation Working.xlsx`](<Academic Portfolio Allocation Working.xlsx>) | Academic portfolio construction and allocation |
-| [`Post Observation_3_Portfolios_Ratios Working Final.xlsx`](<Post Observation_3_Portfolios_Ratios Working Final.xlsx>) | Post-observation return and risk-ratio calculations |
-| [`Log of daily portfolio values.docx`](<Log of daily portfolio values.docx>) | Daily portfolio-value record |
-| [`Kibor-03-Dec-25.pdf`](Kibor-03-Dec-25.pdf) | Supporting risk-free-rate document |
+| [`analysis.html`](analysis.html) | Main rendered job-segmentation analysis |
+| [`(1) Project scraping NPD`](<(1) Project scraping NPD>) | Web-scraping notebooks and source datasets |
+| [`(2) Merging, Inner join, Merge by roles`](<(2) Merging, Inner join, Merge by roles>) | Python filtering, merging, and role-level datasets |
+| [`(3) CustomStopWordsDictionary`](<(3) CustomStopWordsDictionary>) | Custom stopwords and role-segmentation scripts |
+| [`(4) WordClouds,NRC_AFINN SentimentAnalysis,TopicModelling,ComparitiveAnalysis`](<(4) WordClouds,NRC_AFINN SentimentAnalysis,TopicModelling,ComparitiveAnalysis>) | R Markdown, HTML analysis, sentiment, word clouds, and LDA |
+| [`(5) Conjoint analysis`](<(5) Conjoint analysis>) | Conjoint model and rendered output |
+| [`(6) Pricing`](<(6) Pricing>) | Pricing survey, nonlinear demand fit, and expected-revenue analysis |
 
-## How to review the analysis
+## Running the project
 
-1. Begin with `Portfolio Project Report.pdf` for the strategy and conclusions.
-2. Review each allocation workbook for holdings, weights, and Solver inputs.
-3. Open `Post Observation_3_Portfolios_Ratios Working Final.xlsx` for performance calculations.
-4. Use the daily-value log to trace the observation-period returns.
-5. Confirm the risk-free rate and benchmark assumptions before updating the analysis.
+### Python environment
 
-## Reproducing or extending the project
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install pandas openpyxl jupyter selenium beautifulsoup4
+```
 
-- Update price histories and KSE-30 constituent data.
-- Replace the risk-free rate with the rate applicable to the new observation period.
-- Recalculate returns and covariance matrices.
-- Re-run Solver for active allocations.
-- Add practical constraints such as long-only weights, position caps, sector limits, turnover, and transaction costs.
-- Evaluate performance over a longer horizon and against multiple benchmarks.
+> The historical scripts use pandas to read and write Excel files. Ensure the working directory matches the relevant subfolder before running each script.
+
+### R environment
+
+Install the packages used across the text, conjoint, and pricing analyses:
+
+```r
+install.packages(c(
+  "readxl", "dplyr", "tidytext", "textdata", "wordcloud", "tidyr",
+  "ggplot2", "topicmodels", "tm", "scales", "forcats", "textstem",
+  "stringr", "RColorBrewer", "knitr", "NLP", "broom", "minpack.lm"
+))
+```
+
+Recommended sequence:
+
+1. Review or rerun the scraping notebooks.
+2. Run role-filtering and merge scripts.
+3. Generate `Combined_AllRoles.xlsx`.
+4. Render the R Markdown NLP analysis.
+5. Run the conjoint model.
+6. Run the pricing model.
+
+## GitHub and data notes
+
+- Several Excel and HTML outputs are large but remain below GitHub's 100 MB single-file limit.
+- The original archive contained a local `.env` file; it has been removed from this GitHub-ready package.
+- Never commit scraping credentials, session cookies, API keys, or private platform data.
+- Verify that scraped and third-party datasets may be redistributed under their source terms.
+- Consider Git LFS or release assets if the repository grows substantially.
 
 ## Limitations
 
-- The observation period is very short and includes substantial annualisation risk.
-- Solver optimisation can overfit historical estimates.
-- The unconstrained wild portfolio permits concentrated or unstable weights.
-- Transaction costs and slippage may not be fully captured.
-- Results should not be interpreted as investment advice.
+- Inner joins on role labels can create repeated combinations and may inflate the analytical row count.
+- Sentiment lexicons are context-insensitive and can misclassify domain-specific language.
+- LDA topic labels require human interpretation.
+- The pricing model is based on transformed survey intent rather than observed purchases.
+- The current project does not implement ATS scoring, resume generation, or recommendation serving as production software.
+- Source-platform changes can break web scrapers.
+
+## Future development
+
+- Build a deduplicated document-level training dataset.
+- Create a transparent ATS similarity score using TF-IDF or embeddings.
+- Add explainable keyword-gap recommendations.
+- Train and validate role classification and recommendation models.
+- Build an API and web interface with privacy-preserving resume uploads.
+- Validate pricing with experiments and real conversion data.
 
 ## Author
 
 **Abdur Rehman Ahmed**  
 [LinkedIn](https://www.linkedin.com/in/abdur-rehman-ahmed/) | [GitHub](https://github.com/abdur-reh-man)
-
-## Disclaimer
-
-This project is for academic and portfolio demonstration purposes only and is not financial advice.
