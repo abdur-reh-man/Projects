@@ -36,7 +36,7 @@ Click any project title to open its GitHub folder or live app directly.
 
 | # | Project | Area | Main Tools | Key Contribution |
 |---:|---|---|---|---|
-| 1 | [CareerPilot: Agentic AI Job-Search Assistant](https://simonbb.com/app/CareerPilotAhmed) | Agentic AI | LangGraph, RAG (Chroma), MCP, Streamlit | Pulled 120+ postings from 80+ career pages, flagged likely H-1B sponsors using 61,000 USCIS records, and scored resume fit in about 20 seconds for about 1 cent |
+| 1 | [CareerPilot: Agentic AI Job-Search Assistant](https://careerpilot-abdur.streamlit.app/) | Agentic AI | LangGraph, RAG (Chroma), MCP, Streamlit | Pulled 120+ postings from 80+ career pages, flagged likely H-1B sponsors using 61,000 USCIS records, and scored resume fit in about 20 seconds for about 1 cent |
 | 2 | [New York Airbnb Market Intelligence Dashboard](https://github.com/abdur-reh-man/Projects/tree/main/New-York-Airbnb-Dashboard) | Business Intelligence | Power BI, Power Query, DAX | Four-page market dashboard covering pricing, hosts, properties, reviews, and availability across three New York markets |
 | 3 | [Hospital Emergency Room Capacity & Constraints Dashboard](https://github.com/abdur-reh-man/Projects/tree/main/Hospital-Emergency-Room-Dashboard) | Healthcare BI | Power BI, Power Query, DAX | Analysed 9,216 emergency-room records, patient flow, referrals, waiting-time performance, and capacity constraints |
 | 4 | [AI-Augmented Business Process Automation for Client Acquisition](https://github.com/abdur-reh-man/Projects/tree/main/AI-Augmented%20Business%20Process%20Automation%20for%20Client%20Acquisition) | AI Automation | n8n, Apify, ClickUp, Claude, JavaScript | Reduced repetitive human effort per qualified opportunity by more than 90% in the documented workflow |
@@ -51,7 +51,7 @@ Click any project title to open its GitHub folder or live app directly.
 ## 1. CareerPilot: Agentic AI Job-Search Assistant
 
 **Project type:** Agentic AI application  
-**Live app:** [CareerPilot](https://simonbb.com/app/CareerPilotAhmed) (runs on the University of Rochester network)
+**Live app:** [CareerPilot](https://careerpilot-abdur.streamlit.app/) | **Source code:** [abdur-reh-man/CareerPilot](https://github.com/abdur-reh-man/CareerPilot)
 
 CareerPilot is an agentic AI app that tells students whether to apply for a job and helps them apply honestly.
 
@@ -69,7 +69,7 @@ CareerPilot is an agentic AI app that tells students whether to apply for a job 
 
 `LangGraph` `RAG` `Chroma` `MCP` `Streamlit` `LLM Guardrails` `Data Integration` `Agentic AI`
 
-[Open the live app](https://simonbb.com/app/CareerPilotAhmed) (University of Rochester network only)
+[Open the live app](https://careerpilot-abdur.streamlit.app/)
 
 ---
 
